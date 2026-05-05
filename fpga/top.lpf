@@ -1,0 +1,44 @@
+# =============================================================================
+# iCESugar-pro (Lattice ECP5 LFE5U-25F-6BG256C) constraint file for spi_slave
+# =============================================================================
+#
+# IMPORTANT: the SITE pin codes below (H4, G3, H3, plus the four LED pins)
+# are PLACEHOLDERS for free GPIOs broken out on the ext-board. You MUST
+# verify them against the iCESugar-pro ext-board pinout PDF
+# (in wuxx/icesugar-pro -> schematic/) and replace them with whichever
+# header pads you actually wire to.
+#
+# What's already correct here and shouldn't change:
+#   - CLK on P6 is the 25 MHz onboard crystal, hard-wired on the SODIMM.
+#   - IO_TYPE LVCMOS33 matches the bank voltage on the GPIO pins.
+#
+# Reserved pins to avoid:
+#   - P6                       : 25 MHz clock (used here, don't repurpose)
+#   - A11, A12, B11            : on-board RGB LED (active-low)
+#   - N8, T8, T7, M7, N7, N9   : on-board SPI flash (W25Q256)
+#   - D12, C11, D13, C12, E12, C13, E14, E13 : shared with ext-board DAPLink
+# =============================================================================
+
+# 25 MHz onboard crystal
+LOCATE COMP "CLK"  SITE "P6";
+IOBUF  PORT "CLK"  IO_TYPE=LVCMOS33;
+FREQUENCY PORT "CLK" 25 MHZ;
+
+# SPI signals from the master Pico (PLACEHOLDER pins -- verify on the
+# ext-board pinout and adjust to match where you actually wire them)
+LOCATE COMP "SCK"  SITE "D7";
+LOCATE COMP "MOSI" SITE "D8";
+LOCATE COMP "CS_n" SITE "D6";
+IOBUF  PORT "SCK"  IO_TYPE=LVCMOS33 PULLMODE=NONE;
+IOBUF  PORT "MOSI" IO_TYPE=LVCMOS33 PULLMODE=NONE;
+IOBUF  PORT "CS_n" IO_TYPE=LVCMOS33 PULLMODE=UP;
+
+# 4 LEDs (with 220 ohm resistors to GND) -- PLACEHOLDER pins
+LOCATE COMP "LED[0]" SITE "C11";
+LOCATE COMP "LED[1]" SITE "C12";
+LOCATE COMP "LED[2]" SITE "C13";
+LOCATE COMP "LED[3]" SITE "E13";
+IOBUF  PORT "LED[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+IOBUF  PORT "LED[1]" IO_TYPE=LVCMOS33 DRIVE=8;
+IOBUF  PORT "LED[2]" IO_TYPE=LVCMOS33 DRIVE=8;
+IOBUF  PORT "LED[3]" IO_TYPE=LVCMOS33 DRIVE=8;
